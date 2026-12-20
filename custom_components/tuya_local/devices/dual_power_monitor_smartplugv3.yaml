@@ -1,0 +1,81 @@
+name: Dual power monitoring smartplug
+products:
+  - id: a5uvkebfoaae1m4r
+entities:
+  - entity: switch
+    translation_key: outlet_x
+    translation_placeholders:
+      x: "1"
+    class: outlet
+    dps:
+      - id: 1
+        type: boolean
+        name: switch
+  - entity: switch
+    translation_key: outlet_x
+    translation_placeholders:
+      x: "2"
+    class: outlet
+    dps:
+      - id: 2
+        type: boolean
+        name: switch
+  - entity: sensor
+    class: energy
+    category: diagnostic
+    dps:
+      - id: 20
+        name: sensor
+        type: integer
+        unit: Wh
+        class: total_increasing
+        force: true
+        optional: true
+  - entity: sensor
+    class: current
+    category: diagnostic
+    dps:
+      - id: 21
+        type: integer
+        name: sensor
+        unit: mA
+        class: measurement
+        force: true
+  - entity: sensor
+    class: voltage
+    category: diagnostic
+    dps:
+      - id: 22
+        type: integer
+        name: sensor
+        unit: V
+        class: measurement
+        force: true
+        mapping:
+          - scale: 10
+  - entity: sensor
+    class: power
+    category: diagnostic
+    dps:
+      - id: 23
+        type: integer
+        name: sensor
+        unit: W
+        class: measurement
+        force: true
+        mapping:
+          - scale: 10
+  - entity: light
+    translation_key: backlight
+    category: config
+    dps:
+      - id: 16
+        name: switch
+        type: boolean
+  - entity: lock
+    translation_key: child_lock
+    category: config
+    dps:
+      - id: 101
+        type: boolean
+        name: lock
